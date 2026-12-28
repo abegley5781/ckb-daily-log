@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#25425d">
+<meta name="robots" content="noindex">
+<title>CKB Daily Log</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+/* Brand: navy #25425d, deep blue #1D5D85, steel #3581ac; Montserrat headings, Lato body (same as the on-site tool). */
+@font-face { font-family: 'Montserrat'; src: url('fonts/Montserrat-var.ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Lato'; src: url('fonts/Lato-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Lato'; src: url('fonts/Lato-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+:root { --navy:#25425d; --deep:#1D5D85; --steel:#3581ac; --ink:#1b2836; --muted:#5d6b7a; --line:#d6dee6; --bg:#f3f6f9;
+  --card:#fff; --warn:#a1450f; --bad:#b3261e; --ok:#2e6b3a; --r:12px; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.45 Lato, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+h1, h2, h3 { font-family: Montserrat, system-ui, sans-serif; margin: 0 0 8px; }
+h1 { font-size: 22px; } h2 { font-size: 19px; } h3 { font-size: 17px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.top { position: sticky; top: 0; z-index: 5; background: var(--navy); color: #fff; display: flex; align-items: center; gap: 10px; padding: 8px 12px; min-height: 56px; }
+.top .title { flex: 1; font-family: Montserrat; font-weight: 700; }
+.top .net { font-size: 13px; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,.15); }
+.top button { min-height: 40px; border: 1px solid rgba(255,255,255,.4); background: transparent; color: #fff; border-radius: 10px; padding: 0 12px; font-weight: 700; }
+main { padding: 12px 12px 120px; max-width: 640px; margin: 0 auto; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; margin-bottom: 12px; }
+label.f { display: block; font-weight: 700; font-size: 15px; margin: 12px 0 4px; }
+label.f:first-child { margin-top: 0; }
+input[type=text], input[type=number], input[type=date], select, textarea { width: 100%; min-height: 48px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: #fff; }
+textarea { min-height: 120px; resize: vertical; }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.seg button { min-height: 44px; border: 2px solid var(--line); background: #fff; border-radius: 22px; padding: 0 14px; font-weight: 700; }
+.seg button.on { border-color: var(--deep); background: var(--deep); color: #fff; }
+.btn { min-height: 52px; border: 0; border-radius: 12px; padding: 0 18px; font-weight: 700; background: #e7edf3; color: var(--navy); }
+.btn.primary { background: var(--deep); color: #fff; width: 100%; font-size: 19px; }
+.btn.small { min-height: 40px; font-size: 15px; padding: 0 12px; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.grow { flex: 1; min-width: 0; }
+.muted { color: var(--muted); } .small { font-size: 14px; }
+.bad { color: var(--bad); } .ok { color: var(--ok); } .warn { color: var(--warn); }
+.thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.thumbs div { position: relative; }
+.thumbs img { width: 84px; height: 84px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); display: block; }
+.thumbs button { position: absolute; top: -8px; right: -8px; width: 28px; height: 28px; border-radius: 14px; border: 0; background: var(--bad); color: #fff; font-weight: 700; }
+.item { border-top: 1px solid var(--line); padding: 10px 0; }
+.item:first-of-type { border-top: 0; }
+details summary { cursor: pointer; font-weight: 700; min-height: 40px; display: flex; align-items: center; }
+.banner { border-radius: var(--r); padding: 12px 14px; margin-bottom: 12px; font-weight: 700; background: #fdf0e1; color: var(--warn); }
+.banner.ok { background: #e6f2e8; color: var(--ok); }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="top"><span class="title">CKB Daily Log</span><span class="net" id="net"></span><button id="navBtn">Sent</button></div>
+<main id="app"><p class="muted">Loading...</p></main>
+<script src="app.js"></script>
+</body>
+</html>
